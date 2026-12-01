@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japanese Food Street — A Journey</title>
+  <link rel="stylesheet" href="/src/food.css">
+</head>
+<body>
+  <main id="food-app">
+    <canvas id="foodScene"></canvas>
+
+    <header class="food-nav">
+      <a href="/index.html" class="food-logo">JAPAN <span>✦</span></a>
+
+      <nav>
+        <a href="/index.html">HOME</a>
+        <a href="/forest.html">FOREST</a>
+        <a href="/pond.html">POND</a>
+        <a href="/food.html" class="active">FOOD</a>
+        <a href="#">MY NAME</a>
+        <a href="#">HOBBIES</a>
+        <a href="#">ABOUT ME</a>
+      </nav>
+    </header>
+
+    <section class="food-intro">
+      <p class="food-eyebrow">A TASTE OF JAPAN</p>
+
+      <h1>
+        Street of<br>
+        <span>Flavours.</span>
+      </h1>
+
+      <p class="food-description">
+        Discover the warmth of Japanese street food, where every dish tells a story.
+      </p>
+
+      <div class="food-hint">
+        <span class="hint-dot"></span>
+        CLICK ON FOOD TO DISCOVER
+      </div>
+    </section>
+
+    <!-- RIGHT SIDE FOOD MENU -->
+    <aside class="food-menu" aria-label="Japanese food collection">
+
+      <div class="food-menu-heading">
+        <p class="food-menu-eyebrow">DISCOVER THE TASTE</p>
+
+        <h2>
+          Food Journal<span>✦</span>
+        </h2>
+
+        <p>
+          If you click a food model, you can explore its description.
+          You can also discover every dish from here.
+        </p>
+      </div>
+
+      <div class="food-menu-list" id="foodMenuList"></div>
+
+      <div class="food-menu-footer">
+        12 SIGNATURE JAPANESE FOODS
+      </div>
+
+    </aside>
+
+    <!-- FOOD DETAILS POPUP -->
+    <div class="food-popup" id="foodPopup" aria-hidden="true">
+
+      <article
+        class="food-popup-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="foodName"
+      >
+
+        <button
+          class="food-close"
+          id="foodClose"
+          aria-label="Close food details"
+        >
+          ×
+        </button>
+
+        <div class="food-popup-content">
+
+          <p class="food-popup-category" id="foodCategory">
+            JAPANESE FOOD
+          </p>
+
+          <h2 id="foodName">Food Name</h2>
+
+          <p class="food-popup-intro" id="foodDescription">
+            Food description goes here.
+          </p>
+
+          <div class="food-detail-block">
+            <span class="food-detail-label">
+              ✦ WHAT IS IT MADE OF?
+            </span>
+            <p id="foodIngredients"></p>
+          </div>
+
+          <div class="food-detail-block">
+            <span class="food-detail-label">
+              ✦ WHY IS IT FAMOUS?
+            </span>
+            <p id="foodFamous"></p>
+          </div>
+
+          <div class="food-detail-block">
+            <span class="food-detail-label">
+              ✦ WHERE TO FIND IT IN JAPAN?
+            </span>
+            <p id="foodPlaces"></p>
+          </div>
+
+        </div>
+      </article>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="food-footer">
+      <span>JAPAN — THE LAND OF BEAUTY</span>
+      <span>EXPLORE JAPANESE CUISINE</span>
+    </footer>
+
+  </main>
+
+  <script type="module" src="/src/food.js"></script>
+
+<a class="flow-next-btn" href="/myname.html">MY NAME →</a>
+</body>
+</html>

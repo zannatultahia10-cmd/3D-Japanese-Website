@@ -1,0 +1,293 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: #221915;
+  color: #2b1e17;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#aboutScene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+}
+
+/* Top bar */
+.top-bar {
+  position: relative;
+  z-index: 10;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 228, 0.28);
+  background: rgba(29, 22, 18, 0.65);
+  backdrop-filter: blur(10px);
+  color: #fff6e8;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.home-btn:hover {
+  background: rgba(68, 50, 39, 0.88);
+  border-color: rgba(255, 244, 228, 0.55);
+  transform: translateY(-1px);
+}
+
+.page-tag {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(29, 22, 18, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 244, 228, 0.2);
+  color: #f3dcc0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Centered Japanese Washi Card */
+.about-wrapper {
+  position: relative;
+  z-index: 5;
+  min-height: calc(100vh - 80px);
+  padding: 16px 20px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.washi-card {
+  width: 100%;
+  max-width: 720px;
+  padding: 36px 40px;
+  border-radius: 20px;
+  background: rgba(248, 241, 228, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(122, 84, 54, 0.26);
+  box-shadow:
+    0 28px 75px rgba(12, 8, 6, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  position: relative;
+}
+
+/* Subtle wooden corner trim */
+.washi-card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(122, 84, 54, 0.14);
+  pointer-events: none;
+}
+
+.card-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.jp-kanji {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  color: #7c5335;
+}
+
+/* Vermilion Hanko Stamp */
+.hanko-seal {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  border: 2px solid #b53b2d;
+  background: rgba(181, 59, 45, 0.08);
+  color: #b53b2d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 1px;
+  transform: rotate(-6deg);
+}
+
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  color: #8b5a38;
+  text-transform: uppercase;
+}
+
+.name-heading {
+  margin-top: 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(40px, 6vw, 62px);
+  font-weight: 600;
+  line-height: 1.02;
+  color: #261912;
+}
+
+.name-heading span {
+  font-style: italic;
+  font-weight: 400;
+  color: #7c492b;
+}
+
+.role-line {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5a4232;
+}
+
+.brush-divider {
+  height: 1px;
+  margin: 22px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(124, 73, 43, 0.45) 0%,
+    rgba(124, 73, 43, 0.12) 70%,
+    transparent 100%
+  );
+}
+
+.story-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.story-paragraphs p {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #35251c;
+}
+
+.story-paragraphs strong {
+  color: #21140e;
+  font-weight: 600;
+}
+
+/* Info Strip */
+.info-strip {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.info-box {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: rgba(124, 83, 53, 0.07);
+  border: 1px solid rgba(124, 83, 53, 0.16);
+  min-width: 0;
+}
+
+.info-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #8b5a38;
+  margin-bottom: 4px;
+}
+
+.info-value {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #281b14;
+  word-break: break-word;
+}
+
+.email-link {
+  text-decoration: none;
+  color: #6f3e22;
+  transition: color 0.2s ease;
+}
+
+.email-link:hover {
+  color: #21140e;
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .info-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Footer */
+.card-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(124, 83, 53, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.haiku {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 16.5px;
+  color: #5c3e2b;
+}
+
+.back-hobbies-link {
+  text-decoration: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: #7c492b;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.back-hobbies-link:hover {
+  color: #261912;
+  transform: translateX(-2px);
+}
+
+@media (max-width: 680px) {
+  .washi-card {
+    padding: 26px 22px;
+    border-radius: 16px;
+  }
+
+  .info-strip {
+    grid-template-columns: 1fr;
+  }
+}

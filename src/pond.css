@@ -1,0 +1,304 @@
+
+/* =========================================
+   JAPANESE GARDEN POND
+   CINEMATIC SCENE DESIGN
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: #263323;
+  color: #f3eddb;
+}
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+#pond-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* =========================================
+   3D SCENE CONTAINER
+========================================= */
+
+#pond-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#pond-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* =========================================
+   CINEMATIC OVERLAY
+========================================= */
+
+.pond-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 29, 18, 0.35) 0%,
+      transparent 25%,
+      transparent 70%,
+      rgba(20, 29, 18, 0.25) 100%
+    ),
+
+    radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(17, 25, 15, 0.18) 100%
+    );
+}
+
+/* =========================================
+   HOME BUTTON
+========================================= */
+
+.pond-home {
+  position: absolute;
+  top: 42px;
+  left: 48px;
+  z-index: 5;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 8px;
+
+  color: #f0ead8;
+  text-decoration: none;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+
+  border-bottom: 1px solid rgba(240, 234, 216, 0.5);
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    gap 0.3s ease;
+}
+
+.pond-home span:first-child {
+  font-size: 17px;
+  line-height: 10px;
+}
+
+.pond-home:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+  gap: 17px;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.pond-heading {
+  position: absolute;
+  top: 11%;
+  left: 48px;
+  z-index: 4;
+
+  pointer-events: none;
+
+  max-width: 600px;
+}
+
+.pond-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+
+  color: #e5e5ca;
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 5px;
+}
+
+.pond-heading h1 {
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+
+  color: #f5f0df;
+
+  text-shadow:
+    0 3px 15px rgba(20, 30, 16, 0.25);
+}
+
+.pond-heading p {
+  margin-top: 13px;
+
+  color: rgba(245, 240, 223, 0.85);
+
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   CAMERA INSTRUCTIONS
+========================================= */
+
+.pond-instructions {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  z-index: 4;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: max-content;
+  max-width: 90%;
+
+  color: rgba(246, 242, 224, 0.85);
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+
+  pointer-events: none;
+}
+
+.instruction-dot {
+  font-size: 16px;
+  color: #e3d8b5;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .pond-home {
+    top: 28px;
+    left: 28px;
+  }
+
+  .pond-heading {
+    top: 13%;
+    left: 28px;
+  }
+
+  .pond-heading h1 {
+    font-size: 52px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .pond-home {
+    top: 22px;
+    left: 20px;
+
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .pond-heading {
+    top: 12%;
+    left: 20px;
+    right: 20px;
+  }
+
+  .pond-eyebrow {
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+
+  .pond-heading h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    max-width: 340px;
+  }
+
+  .pond-heading p {
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 9px;
+  }
+
+  .pond-instructions {
+    bottom: 22px;
+    gap: 8px;
+
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .pond-heading h1 {
+    font-size: 34px;
+  }
+
+  .pond-instructions {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+}
+#pondScene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#pondScene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

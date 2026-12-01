@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Japan — A Journey</title>
+  <link rel="stylesheet" href="/src/explore.css">
+</head>
+<body>
+
+  <main id="explore-app">
+    <canvas id="exploreScene"></canvas>
+
+    <div class="explore-overlay">
+      <button id="timeToggle" class="time-toggle">
+  🌙 NIGHT MODE
+</button>
+
+      <a href="/index.html" class="explore-back">← HOME</a>
+
+      <div class="explore-content">
+        <p>AN UNFORGETTABLE JOURNEY</p>
+        <h1>Discover<br><span>Japan.</span></h1>
+        <p class="explore-description">
+          A world of quiet beauty, hidden paths
+          and unforgettable moments.
+        </p>
+
+        <a href="/forest.html" class="explore-start">
+          ENTER THE FOREST ↗
+        </a>
+      </div>
+
+      <!-- DISCOVER PANEL -->
+      <aside class="discover-panel">
+
+        <div class="discover-heading">
+          <span>THE COUNTRYSIDE GUIDE</span>
+          <h2>Discover Japan</h2>
+          <p>Little details of a peaceful village.</p>
+        </div>
+
+        <div class="discover-list">
+
+          <button class="discover-item" data-item="houses">01 — Traditional Houses</button>
+          <button class="discover-item" data-item="well">02 — Village Well</button>
+          <button class="discover-item" data-item="toro">03 — Stone Toro</button>
+          <button class="discover-item" data-item="lantern">04 — Garden Lanterns</button>
+          <button class="discover-item" data-item="bridge">05 — Wooden Bridge</button>
+          <button class="discover-item" data-item="mailbox">06 — Mailbox</button>
+          <button class="discover-item" data-item="rice">07 — Rice Fields</button>
+          <button class="discover-item" data-item="pumpkins">08 — Pumpkins & Corn</button>
+          <button class="discover-item" data-item="watermill">09 — Watermill</button>
+          <button class="discover-item" data-item="electric">10 — Electric Poles</button>
+          <button class="discover-item" data-item="trees">11 — Forest Trees</button>
+          <button class="discover-item" data-item="flowers">12 — Wildflowers</button>
+          <button class="discover-item" data-item="mountains">13 — Mountain Horizon</button>
+          <button class="discover-item" data-item="sun">14 — The Sun</button>
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="discover-detail" id="discoverDetail">
+          <span class="detail-number">A LITTLE GUIDE</span>
+          <h3>Explore the village</h3>
+          <p>
+            Select any element to discover its story
+            and learn more about the beauty of rural Japan.
+          </p>
+        </div>
+
+      </aside>
+
+      <div class="explore-footer">
+        <span>JAPAN — THE LAND OF BEAUTY</span>
+        <span>SCROLL TO EXPLORE</span>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="/src/explore.js"></script>
+</body>
+</html>

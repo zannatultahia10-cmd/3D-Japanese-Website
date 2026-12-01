@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Name — Japanese Antique Journal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/myname.css">
+</head>
+
+<body>
+
+  <main id="journal-app">
+
+    <!-- ANTIQUE DESK BACKGROUND -->
+    <div class="desk-background"></div>
+
+    <!-- DESK DECORATIONS -->
+    <div class="decorations">
+
+<!-- Japanese Name Note -->
+<div class="name-note">
+  <div class="note-title">A NAME IN JAPAN</div>
+
+  <label for="englishName">Your name</label>
+
+  <input
+    type="text"
+    id="englishName"
+    placeholder="Write your name..."
+    autocomplete="off"
+  />
+
+  <div class="note-divider"></div>
+
+  <div class="japanese-label">Japanese · カタカナ</div>
+
+  <div id="japaneseName" class="japanese-name">
+    ✧
+  </div>
+
+  <div class="note-footer">Your name, in another world ✿</div>
+</div>
+      <!-- JAPANESE FANS -->
+      <div class="paper-fan fan-top-left">
+        <div class="fan-body">
+          <div class="fan-ribs"></div>
+          <div class="fan-pivot"></div>
+        </div>
+        <div class="fan-handle"></div>
+      </div>
+
+      <div class="paper-fan fan-top-right">
+        <div class="fan-body">
+          <div class="fan-ribs"></div>
+          <div class="fan-pivot"></div>
+        </div>
+        <div class="fan-handle"></div>
+      </div>
+
+      <div class="paper-fan fan-bottom-left">
+        <div class="fan-body">
+          <div class="fan-ribs"></div>
+          <div class="fan-pivot"></div>
+        </div>
+        <div class="fan-handle"></div>
+      </div>
+
+      <div class="paper-fan fan-bottom-right">
+        <div class="fan-body">
+          <div class="fan-ribs"></div>
+          <div class="fan-pivot"></div>
+        </div>
+        <div class="fan-handle"></div>
+      </div>
+
+      <!-- INK BOTTLE -->
+      <div class="ink-bottle">
+        <div class="ink-cap"></div>
+        <div class="ink-glass">
+          <span>墨</span>
+        </div>
+      </div>
+
+      <!-- CALLIGRAPHY BRUSH -->
+      <div class="brush">
+        <div class="brush-handle"></div>
+        <div class="brush-tip"></div>
+      </div>
+
+      <!-- SCROLL -->
+      <div class="japanese-scroll">
+        <div class="scroll-rod scroll-rod-top"></div>
+        <div class="scroll-paper">
+          <span>日本の思い出</span>
+        </div>
+        <div class="scroll-rod scroll-rod-bottom"></div>
+      </div>
+
+      <!-- TEA -->
+      <div class="tea-cup">
+        <div class="tea-surface"></div>
+        <div class="tea-handle"></div>
+      </div>
+
+      <!-- OLD MAP -->
+      <div class="old-map">
+        <span>日本</span>
+        <div class="map-lines"></div>
+      </div>
+
+      <!-- POSTAGE STAMP -->
+      <div class="postage-stamp">
+        <span>桜</span>
+      </div>
+
+      <!-- SAKURA -->
+      <div class="sakura-decoration">
+        ✿
+      </div>
+
+      <!-- PRESSED LEAVES -->
+      <div class="pressed-leaves">
+        <span>❧</span>
+      </div>
+
+      <!-- COMPASS -->
+      <div class="compass">
+        <div class="compass-ring">
+          <span class="north">N</span>
+          <div class="compass-needle"></div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+    <nav class="journal-nav">
+
+      <a href="/index.html" class="back-home">
+        ← BACK HOME
+      </a>
+
+      <span class="nav-title">
+        私の小さな日記
+      </span>
+
+      <span class="nav-number">
+        NO. 03
+      </span>
+
+    </nav>
+
+
+    <!-- MAIN JOURNAL -->
+    <section class="journal-stage">
+
+      <!-- JOURNAL TITLE -->
+      <header class="journal-heading">
+
+        <span class="heading-japanese">
+          古い紙 · 小さな思い出
+        </span>
+
+        <h1>My Name</h1>
+
+        <p>
+          A quiet corner for memories, thoughts & dreams
+        </p>
+
+      </header>
+
+
+      <!-- OPEN JOURNAL -->
+      <div class="open-book">
+
+        <!-- CENTER FOLD -->
+        <div class="book-spine"></div>
+
+        <!-- LEFT PAPER -->
+        <article class="book-page left-page">
+
+          <div class="page-corner corner-top-left"></div>
+          <div class="page-corner corner-bottom-left"></div>
+
+          <div class="page-top">
+            <span>私の日記</span>
+            <span class="page-number">001</span>
+          </div>
+
+          <div class="page-content">
+
+            <div class="page-ornament">❧</div>
+
+            <h2>A little about me</h2>
+
+            <textarea
+              class="journal-input"
+              data-page="0"
+              placeholder="Write your thoughts here..."
+            ></textarea>
+
+          </div>
+
+          <div class="page-bottom">
+            <span>✿ 私の物語</span>
+            <span>— 01 —</span>
+          </div>
+
+        </article>
+
+
+        <!-- RIGHT PAPER -->
+        <article class="book-page right-page">
+
+          <div class="page-corner corner-top-right"></div>
+          <div class="page-corner corner-bottom-right"></div>
+
+          <div class="page-top">
+            <span>私の記憶</span>
+            <span class="page-number">002</span>
+          </div>
+
+          <div class="page-content">
+
+            <div class="page-ornament">❀</div>
+
+            <h2>Dear Diary...</h2>
+
+            <textarea
+              class="journal-input"
+              data-page="1"
+              placeholder="Every page holds a story..."
+            ></textarea>
+
+          </div>
+
+          <div class="page-bottom">
+            <span>心を込めて</span>
+            <span>— 02 —</span>
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- PAGE NAVIGATION -->
+      <div class="book-controls">
+
+        <button id="prevPage" type="button">
+          ← Previous
+        </button>
+
+        <span id="spreadNumber">
+          01 / 50
+        </span>
+
+        <button id="nextPage" type="button">
+          Next →
+        </button>
+
+      </div>
+
+
+      <!-- SAVE -->
+      <div class="save-area">
+
+        <span id="saveStatus">
+          ✦ Your writing is saved in this browser
+        </span>
+
+        <button id="saveJournal" type="button">
+          SAVE JOURNAL
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- DESK FOOTER -->
+    <footer class="journal-footer">
+
+      <span>古い思い出 · LITTLE MEMORIES</span>
+
+      <span>書くことは心を残すこと ✿</span>
+
+    </footer>
+
+  </main>
+
+
+  <script type="module" src="/src/myname.js"></script>
+<a class="flow-next-btn" href="hobbies.html">HOBBIES →</a>
+</body>
+</html>

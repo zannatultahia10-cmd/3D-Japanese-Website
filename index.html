@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japan — A Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <canvas id="scene"></canvas>
+
+    <div class="browser">
+
+      <!-- Top Welcome Bar -->
+      <div class="browser-top">
+        <div class="browser-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="browser-address">
+          <span class="welcome-star">✦</span>
+          Welcome to New Home
+        </div>
+        <div class="browser-tag">KYOTO · 01</div>
+      </div>
+
+      <div class="website">
+
+        <!-- Left Menu -->
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <div class="menu-heading">EXPLORE THE JOURNEY</div>
+          <a href="index.html">01 — HOME</a>
+          <a href="forest.html">02 — FOREST</a>
+          <a href="pond.html">03 — POND</a>
+          <a href="food.html">04 — FOOD</a>
+          <a href="/myname.html">05 — MY NAME</a>
+          <a href="hobbies.html">06 — HOBBIES</a>
+          <a href="about.html">07 — ABOUT ME</a>
+          <div class="menu-footer">A LITTLE WORLD OF MINE ♡</div>
+        </nav>
+
+        <!-- Home Content -->
+        <div class="hero">
+
+          <div class="eyebrow">
+            <span class="line"></span>
+            A PERSONAL JOURNEY
+          </div>
+
+          <h1>
+            A little world<br>
+            <span>of wonder.</span>
+          </h1>
+
+          <p class="description">
+            Somewhere between nature, stories and dreams,<br>
+            there is a little place that feels like home.
+          </p>
+
+          <button class="explore" id="explore" type="button">
+            <span>BEGIN THE JOURNEY</span>
+            <span class="btn-arrow">↗</span>
+          </button>
+
+        </div>
+
+        <!-- Bottom Details -->
+        <div class="bottom">
+          <div class="location">
+            <span class="location-dot"></span>
+            KYOTO, JAPAN
+          </div>
+
+          <div class="scroll">
+            SCROLL TO EXPLORE
+            <span>↓</span>
+          </div>
+
+          <div class="counter">01 / 07</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="outside-label">A DIGITAL JOURNEY THROUGH JAPAN</div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>

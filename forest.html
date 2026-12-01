@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forest — Japan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/forest.css">
+</head>
+<body>
+
+  <main id="forest-app">
+    <canvas id="forestScene"></canvas>
+
+    <div class="forest-overlay">
+      <a href="/index.html" class="back-home">
+        <span class="arrow">←</span>
+        <span>Back Home</span>
+      </a>
+
+      <section class="forest-content">
+        <p class="forest-label">02 — THE NATURE COLLECTION</p>
+        <h1>Lost in the<br><span>Forest.</span></h1>
+        <p class="forest-description">
+          Where the wind whispers through the bamboo
+          and every path leads to peace.
+        </p>
+      </section>
+
+      <!-- PERSONAL FOREST JOURNAL -->
+      <aside class="forest-notebook">
+        <p class="note-caption">✦ WHISPERS OF THE WOODS ✦</p>
+
+        <div class="notebook">
+          <div class="notebook-heading">
+            <span>My Little Journal</span>
+            <span id="pageNumber">01 / 10</span>
+          </div>
+
+          <div class="journal-sheet" id="journalSheet">
+            <textarea
+              id="journalText"
+              placeholder="Write your thoughts here..."
+            ></textarea>
+          </div>
+
+          <div class="notebook-controls">
+            <div class="nav-group">
+              <button id="prevPage" type="button" aria-label="Previous Page" title="Previous Page">←</button>
+              <span id="pageLabel">Page One</span>
+              <button id="nextPage" type="button" aria-label="Next Page" title="Next Page">→</button>
+            </div>
+
+            <div class="action-group">
+              <button id="clearPage" type="button" class="secondary-btn" title="Clear Current Page">Clear</button>
+              <button id="downloadJournal" type="button" class="secondary-btn" title="Download as .txt">Save .txt</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="forest-footer">
+        <span>ARASHIYAMA, KYOTO</span>
+        <span>02 / 07</span>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/forest.js"></script>
+
+<a class="flow-next-btn" href="food.html">FOOD →</a>
+</body>
+
+</html>
