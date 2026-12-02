@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-
+import { applyResponsiveCamera } from './responsiveScene.js';
 /* =====================================
    1. SCENE, CAMERA & RENDERER
 ===================================== */
@@ -40,6 +40,15 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
+
+applyResponsiveCamera(camera, renderer, {
+  desktopFov: 45,
+  mobileFov: 62,
+  desktopDistance: 5,
+  mobileDistance: 9,
+  lookAt: [0, 0, 0],
+  maxPixelRatio: 1.5,
+});
 
 /* =====================================
    2. CAMERA CONTROLS

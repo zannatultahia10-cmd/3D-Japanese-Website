@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { applyResponsiveCamera } from './responsiveScene.js';
+
 // ============================================
 // 1. SCENE SETUP
 // ============================================
@@ -36,6 +38,15 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
+
+applyResponsiveCamera(camera, renderer, {
+  desktopFov: 45,
+  mobileFov: 62,
+  desktopDistance: 5,
+  mobileDistance: 9,
+  lookAt: [0, 0, 0],
+  maxPixelRatio: 1.5,
+});
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 4, -12);

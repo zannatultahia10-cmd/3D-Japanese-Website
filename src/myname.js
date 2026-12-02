@@ -156,6 +156,10 @@ function showSpread() {
    ENGLISH NAME → JAPANESE KATAKANA
 ================================= */
 
+/* =================================
+   ENGLISH NAME → JAPANESE KATAKANA
+================================= */
+
 const englishNameInput = document.getElementById("englishName");
 const japaneseNameOutput = document.getElementById("japaneseName");
 
@@ -197,8 +201,15 @@ const katakanaMap = {
   fa: "ファ", fi: "フィ", fe: "フェ", fo: "フォ",
   va: "ヴァ", vi: "ヴィ", vu: "ヴ", ve: "ヴェ", vo: "ヴォ",
 
-  la: "ラ", li: "リ", lu: "ル", le: "レ", lo: "ロ",
-  xa: "ァ", xi: "ィ", xu: "ゥ", xe: "ェ", xo: "ォ"
+  la: "ラ", li: "リ", lu: "ル", le: "レ", lo: "ロ"
+};
+
+const twoLetterFallback = {
+  sh: "シ",
+  ch: "チ",
+  ph: "フ",
+  th: "ス",
+  wh: "ウ"
 };
 
 const consonantFallback = {
@@ -209,13 +220,13 @@ const consonantFallback = {
   v: "ヴ", w: "ウ", x: "クス", y: "イ", z: "ズ"
 };
 
-function convertToKatakana(name) {
-  let text = name.toLowerCase().replace(/[^a-z]/g, "");
+function convertWordToKatakana(word) {
+  const text = word.toLowerCase().replace(/[^a-z]/g, "");
   let result = "";
   let index = 0;
 
   while (index < text.length) {
-    // Double consonants
+    // Double consonants (e.g. tt, pp, kk)
     if (
       index + 1 < text.length &&
       text[index] === text[index + 1] &&
@@ -226,23 +237,21 @@ function convertToKatakana(name) {
       continue;
     }
 
-    // Special "n" sound
+    // Special "n" sound before consonants or end of word
     if (
       text[index] === "n" &&
       (index + 1 === text.length ||
-       !["a", "i", "u", "e", "o", "y"].includes(text[index + 1]))
+        !["a", "i", "u", "e", "o", "y"].includes(text[index + 1]))
     ) {
       result += "ン";
       index++;
       continue;
     }
 
-    // Try 3-letter syllable
+    // Try 3-letter and 2-letter syllable matches first
     let matched = false;
-
-    for (let length = 3; length >= 1; length--) {
+    for (let length = 3; length >= 2; length--) {
       const chunk = text.substring(index, index + length);
-
       if (katakanaMap[chunk]) {
         result += katakanaMap[chunk];
         index += length;
@@ -250,31 +259,56 @@ function convertToKatakana(name) {
         break;
       }
     }
-
     if (matched) continue;
 
-    // Consonant fallback
-    const letter = text[index];
-
-    if (consonantFallback[letter]) {
-      result += consonantFallback[letter];
+    // 1-letter vowel/syllable match
+    const oneLetter = text[index];
+    if (katakanaMap[oneLetter]) {
+      result += katakanaMap[oneLetter];
+      index++;
+      continue;
     }
 
+    // 2-letter consonant digraph fallback (e.g. sh, ch, ph, th)
+    const digraph = text.substring(index, index + 2);
+    if (twoLetterFallback[digraph]) {
+      result += twoLetterFallback[digraph];
+      index += 2;
+      continue;
+    }
+
+    // Single consonant fallback
+    if (consonantFallback[oneLetter]) {
+      result += consonantFallback[oneLetter];
+    }
     index++;
   }
 
   return result;
 }
 
-if (englishNameInput && japaneseNameOutput) {
-  englishNameInput.addEventListener("input", () => {
-    const name = englishNameInput.value.trim();
+function convertToKatakana(name) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map(convertWordToKatakana)
+    .filter(Boolean)
+    .join("・");
+}
 
-    japaneseNameOutput.textContent = name
-      ? convertToKatakana(name)
-      : "✧";
+if (englishNameInput && japaneseNameOutput) {
+  englishNameInput.disabled = false;
+  englishNameInput.readOnly = false;
+
+  englishNameInput.addEventListener("input", () => {
+    const name = englishNameInput.value;
+    const converted = name.trim() ? convertToKatakana(name) : "";
+    japaneseNameOutput.textContent = converted || "✧";
   });
 }
+ 
+
+  
 
 /* =================================
    PAGE NAVIGATION

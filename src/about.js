@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-
+import { applyResponsiveCamera } from './responsiveScene.js';
 const canvas = document.querySelector('#aboutScene');
 
 if (canvas) {
@@ -23,6 +23,15 @@ if (canvas) {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+applyResponsiveCamera(camera, renderer, {
+  desktopFov: 45,
+  mobileFov: 62,
+  desktopDistance: 5,
+  mobileDistance: 9,
+  lookAt: [0, 0, 0],
+  maxPixelRatio: 1.5,
+});
 
   // Soft warm & sakura-tinted ambient glow planes
   const warmOrb = new THREE.Mesh(

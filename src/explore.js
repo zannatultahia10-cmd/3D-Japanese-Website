@@ -4,6 +4,8 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { TextureLoader } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { applyResponsiveCamera } from './responsiveScene.js';
+
 // ================= SCENE =================
 
 const scene = new THREE.Scene();
@@ -52,6 +54,18 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
+
+// camera এবং renderer তৈরি করার পর:
+applyResponsiveCamera(camera, renderer, {
+  desktopFov: 45,
+  mobileFov: 62,
+  desktopDistance: 5,
+  mobileDistance: 9,
+  lookAt: [0, 0, 0],
+  maxPixelRatio: 1.5,
+});
+
+
 // ================= MOUSE CAMERA CONTROL =================
 
 const controls = new OrbitControls(camera, renderer.domElement);

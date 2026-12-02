@@ -481,3 +481,17 @@ body {
   background: rgba(78, 56, 43, 0.92);
   transform: translateY(-2px);
 }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  touch-action: none; /* ফোনে সোয়াইপ/পিঞ্চ করার সময় পেজ স্ক্রল হয়ে সিন নড়া বা কাটা কমায় */
+}

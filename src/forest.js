@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
-
+import { applyResponsiveCamera } from './responsiveScene.js';
 // ========================================
 // SCENE
 // ========================================
@@ -41,6 +41,15 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+
+applyResponsiveCamera(camera, renderer, {
+  desktopFov: 45,
+  mobileFov: 62,
+  desktopDistance: 5,
+  mobileDistance: 9,
+  lookAt: [0, 0, 0],
+  maxPixelRatio: 1.5,
+});
 
 // ========================================
 // LIGHTS
