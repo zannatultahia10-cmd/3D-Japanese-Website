@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { applyResponsiveCamera } from './responsiveScene.js';
-
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 // ============================================
 // 1. SCENE SETUP
 // ============================================
@@ -831,7 +832,8 @@ shopData.forEach((data, index) => {
 // ============================================
 
 const sakuraLoader = new GLTFLoader();
-
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
 const sakuraPositions = [];
 
 function createSakuraTree(x, z, scale = 1) {
