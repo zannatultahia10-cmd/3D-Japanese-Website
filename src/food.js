@@ -1,9 +1,10 @@
+
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { applyResponsiveCamera } from './responsiveScene.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { applyResponsiveCamera } from './responsiveScene.js';
-
 // ============================================
 // 1. SCENE SETUP
 // ============================================
@@ -57,7 +58,8 @@ controls.maxDistance = 42;
 controls.maxPolarAngle = Math.PI / 2.05;
 
 // ============================================
-// 2. NIGHT LIGHTING
+// ============================================
+// NIGHT LIGHTING
 // ============================================
 
 // Cool moonlight
@@ -257,11 +259,17 @@ const stoneMaterial = new THREE.MeshStandardMaterial({
 // 6. GROUND AND STONE STREET
 // ============================================
 
+// Ground
 addBox(scene, 65, 0.5, 90, material.grass, 0, -0.4, -7);
+
+// Main stone road
 addBox(scene, 9, 0.12, 80, stoneMaterial, 0, -0.04, -7);
+
+// Side gravel strips
 addBox(scene, 1.4, 0.08, 80, material.stone, -5.2, 0, -7);
 addBox(scene, 1.4, 0.08, 80, material.stone, 5.2, 0, -7);
 
+// Stone pavement tiles
 for (let z = -45; z < 32; z += 1.8) {
   for (let x = -4.35; x <= 4.35; x += 1.8) {
     addBox(
@@ -279,6 +287,7 @@ for (let z = -45; z < 32; z += 1.8) {
   }
 }
 
+// Sidewalk stone borders
 for (const side of [-1, 1]) {
   addBox(scene, 0.35, 0.2, 80, material.cream, side * 4.7, 0.04, -7);
 }
@@ -435,10 +444,23 @@ function createShop(data, side, z, index) {
 
   const centerX = side * 9.1;
   const frontX = side * 6.35;
+  const backX = side * 12;
 
-  addBox(group, 5.5, 6.2, 7.4, woodMaterial, centerX, 3.1, z);
-  addBox(group, 0.22, 5.7, 7.2, material.darkWood, frontX, 3.1, z);
+  // Main building
+  addBox(
+    group, 5.5, 6.2, 7.4,
+    woodMaterial,
+    centerX, 3.1, z
+  );
 
+  // Dark facade front
+  addBox(
+    group, 0.22, 5.7, 7.2,
+    material.darkWood,
+    frontX, 3.1, z
+  );
+
+  // Wooden facade panels
   for (let i = -3; i <= 3; i++) {
     addBox(
       group,
@@ -452,7 +474,12 @@ function createShop(data, side, z, index) {
     );
   }
 
-  addBox(group, 0.2, 1.9, 7.1, material.wood, frontX - side * 0.1, 5.2, z);
+  // Upper wall and windows
+  addBox(
+    group, 0.2, 1.9, 7.1,
+    material.wood,
+    frontX - side * 0.1, 5.2, z
+  );
 
   for (let i = -2; i <= 2; i++) {
     addBox(
@@ -467,6 +494,7 @@ function createShop(data, side, z, index) {
     );
   }
 
+  // Wooden shop roof
   const roofBase = addBox(
     group,
     6.5,
@@ -477,6 +505,7 @@ function createShop(data, side, z, index) {
     6.4,
     z
   );
+
   roofBase.rotation.z = side * 0.03;
 
   const roofLeft = addBox(
@@ -504,6 +533,7 @@ function createShop(data, side, z, index) {
   roofLeft.rotation.z = 0.16;
   roofRight.rotation.z = -0.16;
 
+  // Roof tile lines
   for (let i = -4; i <= 4; i++) {
     addBox(
       group,
@@ -517,8 +547,19 @@ function createShop(data, side, z, index) {
     );
   }
 
-  addBox(group, 0.25, 0.3, 8.9, material.darkWood, frontX, 6.25, z);
+  // Roof front edge
+  addBox(
+    group,
+    0.25,
+    0.3,
+    8.9,
+    material.darkWood,
+    frontX,
+    6.25,
+    z
+  );
 
+  // Shop sign
   const sign = new THREE.Mesh(
     new THREE.PlaneGeometry(3.9, 0.85),
     new THREE.MeshStandardMaterial({
@@ -531,9 +572,30 @@ function createShop(data, side, z, index) {
   sign.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
   group.add(sign);
 
-  addBox(group, 0.9, 1.15, 6.8, material.darkWood, side * 5.95, 0.7, z);
-  addBox(group, 1.15, 0.17, 7, material.plank, side * 5.9, 1.32, z);
+  // Front shop display counter
+  addBox(
+    group,
+    0.9,
+    1.15,
+    6.8,
+    material.darkWood,
+    side * 5.95,
+    0.7,
+    z
+  );
 
+  addBox(
+    group,
+    1.15,
+    0.17,
+    7,
+    material.plank,
+    side * 5.9,
+    1.32,
+    z
+  );
+
+  // Counter front wooden panels
   for (let i = -3; i <= 3; i++) {
     addBox(
       group,
@@ -547,6 +609,7 @@ function createShop(data, side, z, index) {
     );
   }
 
+  // Hanging lanterns
   for (const offset of [-2.7, -0.9, 0.9, 2.7]) {
     addBox(
       group,
@@ -568,9 +631,30 @@ function createShop(data, side, z, index) {
     );
   }
 
-  addBox(group, 0.25, 5.8, 0.25, material.darkWood, frontX - side * 0.2, 3, z - 3.5);
-  addBox(group, 0.25, 5.8, 0.25, material.darkWood, frontX - side * 0.2, 3, z + 3.5);
+  // Wooden side beams
+  addBox(
+    group,
+    0.25,
+    5.8,
+    0.25,
+    material.darkWood,
+    frontX - side * 0.2,
+    3,
+    z - 3.5
+  );
 
+  addBox(
+    group,
+    0.25,
+    5.8,
+    0.25,
+    material.darkWood,
+    frontX - side * 0.2,
+    3,
+    z + 3.5
+  );
+
+  // Shop curtain
   const curtainMat = new THREE.MeshStandardMaterial({
     color: 0xa33b2e
   });
@@ -606,32 +690,40 @@ function makeFood(parent, shopIndex, itemIndex) {
   const kind = shopIndex % 12;
 
   if (kind === 0) {
+    // Ramen
     addCylinder(parent, 0.3, 0.36, 0.25, material.white, 0, 0.18, 0);
     addCylinder(parent, 0.28, 0.28, 0.04, material.soup, 0, 0.32, 0);
     addSphere(parent, 0.07, material.yellow, -0.1, 0.38, 0);
     addSphere(parent, 0.07, material.green, 0.1, 0.38, 0.05);
     addSphere(parent, 0.07, material.salmon, 0.02, 0.38, -0.12);
   } else if (kind === 1) {
+    // Sushi
     addBox(parent, 0.38, 0.2, 0.32, material.rice, 0, 0.16, 0);
     addBox(parent, 0.4, 0.12, 0.34, material.salmon, 0, 0.3, 0);
   } else if (kind === 2) {
+    // Takoyaki
     addSphere(parent, 0.19, material.brown, 0, 0.2, 0);
     addSphere(parent, 0.04, material.white, -0.04, 0.34, 0);
     addSphere(parent, 0.04, material.green, 0.06, 0.34, 0.03);
   } else if (kind === 3) {
+    // Dango
     addCylinder(parent, 0.015, 0.015, 0.65, material.lightWood, 0, 0.32, 0, 6);
+
     [material.pink, material.white, material.green].forEach((m, i) => {
       addSphere(parent, 0.105, m, 0, 0.12 + i * 0.2, 0);
     });
   } else if (kind === 4) {
+    // Matcha
     addCylinder(parent, 0.17, 0.2, 0.38, material.white, 0, 0.2, 0);
     addCylinder(parent, 0.16, 0.16, 0.035, material.green, 0, 0.4, 0);
   } else if (kind === 5) {
+    // Bento
     addBox(parent, 0.65, 0.14, 0.58, material.darkWood, 0, 0.1, 0);
     addBox(parent, 0.25, 0.07, 0.48, material.rice, -0.18, 0.21, 0);
     addBox(parent, 0.25, 0.07, 0.22, material.green, 0.18, 0.21, -0.12);
     addBox(parent, 0.25, 0.07, 0.22, material.salmon, 0.18, 0.21, 0.12);
   } else if (kind === 6) {
+    // Onigiri
     const rice = new THREE.Mesh(
       new THREE.ConeGeometry(0.25, 0.42, 3),
       material.rice
@@ -641,23 +733,30 @@ function makeFood(parent, shopIndex, itemIndex) {
     parent.add(rice);
     addBox(parent, 0.25, 0.12, 0.3, material.black, 0, 0.08, 0);
   } else if (kind === 7) {
+    // Wagashi
     addSphere(parent, 0.21, material.pink, 0, 0.2, 0);
     addSphere(parent, 0.07, material.white, 0, 0.38, 0);
   } else if (kind === 8) {
+    // Tempura
     addSphere(parent, 0.22, material.yellow, 0, 0.2, 0);
   } else if (kind === 9) {
+    // Mochi
     const colors = [material.pink, material.green, material.white];
     addSphere(parent, 0.22, colors[itemIndex % 3], 0, 0.22, 0);
   } else if (kind === 10) {
+    // Yakitori
     addCylinder(parent, 0.015, 0.015, 0.7, material.lightWood, 0, 0.3, 0, 6);
+
     for (let i = 0; i < 3; i++) {
       addSphere(parent, 0.11, material.brown, 0, 0.1 + i * 0.2, 0);
     }
   } else {
+    // Taiyaki
     const fish = new THREE.Mesh(
       new THREE.IcosahedronGeometry(0.22, 0),
       material.brown
     );
+
     fish.scale.set(1.3, 0.65, 0.6);
     fish.position.y = 0.2;
     parent.add(fish);
@@ -674,9 +773,21 @@ function createFoodDisplay(shop, shopIndex) {
   shop.data.items.forEach((itemName, i) => {
     const food = new THREE.Group();
 
-    addCylinder(food, 0.31, 0.34, 0.07, material.white, 0, 0.04, 0);
+    // Small serving plate
+    addCylinder(
+      food,
+      0.31,
+      0.34,
+      0.07,
+      material.white,
+      0,
+      0.04,
+      0
+    );
+
     makeFood(food, shopIndex, i);
 
+    // Position on shop counter
     const spacing = 1.15;
     const startZ = -((shop.data.items.length - 1) * spacing) / 2;
 
@@ -701,7 +812,9 @@ function createFoodDisplay(shop, shopIndex) {
 // 13. CREATE 12 SHOPS
 // ============================================
 
-const shopZPositions = [13, 5, -3, -11, -19, -27];
+const shopZPositions = [
+  13, 5, -3, -11, -19, -27
+];
 
 shopData.forEach((data, index) => {
   const side = index < 6 ? -1 : 1;
@@ -712,11 +825,16 @@ shopData.forEach((data, index) => {
 });
 
 // ============================================
+
+ 
+// ============================================
 // 14. REAL SAKURA TREE MODEL
 // ============================================
 
 const sakuraLoader = new GLTFLoader();
 sakuraLoader.setMeshoptDecoder(MeshoptDecoder);
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
 const sakuraPositions = [];
 
 function createSakuraTree(x, z, scale = 1) {
@@ -725,13 +843,16 @@ function createSakuraTree(x, z, scale = 1) {
 
 sakuraLoader.load(
   '/models/sakura-tree.glb',
+
   (gltf) => {
     const originalTree = gltf.scene;
 
+    // Calculate model dimensions
     const originalBox = new THREE.Box3().setFromObject(originalTree);
     const originalSize = new THREE.Vector3();
     originalBox.getSize(originalSize);
 
+    // Normalize tree height
     const targetHeight = 9;
     const modelScale = targetHeight / originalSize.y;
 
@@ -740,6 +861,7 @@ sakuraLoader.load(
 
       tree.scale.setScalar(modelScale * position.scale);
 
+      // Ground alignment
       const box = new THREE.Box3().setFromObject(tree);
 
       tree.position.set(
@@ -748,6 +870,7 @@ sakuraLoader.load(
         position.z
       );
 
+      // Enable shadows
       tree.traverse((child) => {
         if (child.isMesh) {
           child.castShadow = true;
@@ -760,16 +883,20 @@ sakuraLoader.load(
 
     console.log('Sakura tree models loaded successfully!');
   },
+
   undefined,
+
   (error) => {
     console.error('Sakura model loading failed:', error);
   }
 );
+ 
 
 // ============================================
 // 15. SAKURA CANOPY ABOVE STREET
 // ============================================
 
+// Trees outside both rows of shops
 for (const side of [-1, 1]) {
   for (let z = -32; z <= 20; z += 5) {
     createSakuraTree(
@@ -779,6 +906,7 @@ for (const side of [-1, 1]) {
     );
   }
 
+  // Trees slightly closer to street
   for (let z = -30; z <= 18; z += 9) {
     createSakuraTree(
       side * 6.8,
@@ -788,32 +916,52 @@ for (const side of [-1, 1]) {
   }
 }
 
+
 // ============================================
 // 15.1 FALLING SAKURA PETALS
 // ============================================
 
 const fallingPetals = [];
 
+
 const petalMaterials = [
-  new THREE.MeshBasicMaterial({ color: 0xffa9ca, side: THREE.DoubleSide }),
-  new THREE.MeshBasicMaterial({ color: 0xffd6e5, side: THREE.DoubleSide }),
-  new THREE.MeshBasicMaterial({ color: 0xf27eaa, side: THREE.DoubleSide })
-];
+  new THREE.MeshBasicMaterial({
+    color: 0xffa9ca,
+    side: THREE.DoubleSide
+  }),
+
+  new THREE.MeshBasicMaterial({
+    color: 0xffd6e5,
+    side: THREE.DoubleSide
+  }),
+
+  new THREE.MeshBasicMaterial({
+    color: 0xf27eaa,
+    side: THREE.DoubleSide
+  })
+];    
 
 const petalGeometry = new THREE.CircleGeometry(0.09, 5);
 
 for (let i = 0; i < 220; i++) {
+
   const petal = new THREE.Mesh(
     petalGeometry,
     petalMaterials[i % petalMaterials.length]
   );
 
-  petal.scale.set(1 + Math.random(), 0.6 + Math.random(), 1);
+  petal.scale.set(
+    1 + Math.random(),
+    0.6 + Math.random(),
+    1
+  );
+
   petal.position.set(
     (Math.random() - 0.5) * 32,
     3 + Math.random() * 12,
     -35 + Math.random() * 55
   );
+
   petal.rotation.set(
     Math.random() * Math.PI,
     Math.random() * Math.PI,
@@ -831,6 +979,7 @@ for (let i = 0; i < 220; i++) {
   });
 }
 
+
 /* =====================================
    MOON GLOW
 ===================================== */
@@ -843,7 +992,7 @@ const moonGlowLayers = [
   { size: 2.5, opacity: 0.13 }
 ];
 
-moonGlowLayers.forEach((layer) => {
+moonGlowLayers.forEach(layer => {
   const glow = new THREE.Mesh(
     new THREE.SphereGeometry(layer.size, 32, 32),
     new THREE.MeshBasicMaterial({
@@ -860,6 +1009,7 @@ moonGlowLayers.forEach((layer) => {
 moonGlowGroup.position.set(-17, 19, -35);
 scene.add(moonGlowGroup);
 
+
 /* =====================================
    TWINKLING STARS
 ===================================== */
@@ -867,7 +1017,7 @@ scene.add(moonGlowGroup);
 const stars = [];
 
 for (let i = 0; i < 300; i++) {
-  const starMat = new THREE.MeshBasicMaterial({
+  const material = new THREE.MeshBasicMaterial({
     color: 0xffffff,
     transparent: true,
     opacity: 0.8,
@@ -875,8 +1025,12 @@ for (let i = 0; i < 300; i++) {
   });
 
   const star = new THREE.Mesh(
-    new THREE.SphereGeometry(0.035 + Math.random() * 0.045, 6, 6),
-    starMat
+    new THREE.SphereGeometry(
+      0.035 + Math.random() * 0.045,
+      6,
+      6
+    ),
+    material
   );
 
   star.position.set(
@@ -894,6 +1048,7 @@ for (let i = 0; i < 300; i++) {
   });
 }
 
+
 /* =====================================
    SHOOTING STARS
 ===================================== */
@@ -903,7 +1058,7 @@ const shootingStars = [];
 function createShootingStar() {
   const group = new THREE.Group();
 
-  const starMaterial = new THREE.MeshBasicMaterial({
+  const material = new THREE.MeshBasicMaterial({
     color: 0xffffff,
     transparent: true,
     blending: THREE.AdditiveBlending
@@ -911,12 +1066,12 @@ function createShootingStar() {
 
   const head = new THREE.Mesh(
     new THREE.SphereGeometry(0.10, 8, 8),
-    starMaterial
+    material
   );
 
   const trail = new THREE.Mesh(
     new THREE.CylinderGeometry(0.015, 0.07, 2.2, 6),
-    starMaterial
+    material
   );
 
   trail.rotation.z = Math.PI / 2;
@@ -940,6 +1095,8 @@ function createShootingStar() {
 }
 
 let shootingStarTimer = 0;
+
+
 
 // ============================================
 // NIGHT SKY FIREWORKS
@@ -966,6 +1123,7 @@ function createFirework() {
 
   const particleCount = 120;
 
+  // Fireworks position in front of the camera
   const x = (Math.random() - 0.5) * 12;
   const y = 15 + Math.random() * 7;
   const z = -5;
@@ -973,15 +1131,15 @@ function createFirework() {
   const geometry = new THREE.SphereGeometry(0.12, 8, 8);
 
   for (let i = 0; i < particleCount; i++) {
-    const particleMat = new THREE.MeshBasicMaterial({
-      color,
+    const material = new THREE.MeshBasicMaterial({
+      color: color,
       transparent: true,
       opacity: 1,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
 
-    const particle = new THREE.Mesh(geometry, particleMat);
+    const particle = new THREE.Mesh(geometry, material);
     particle.position.set(x, y, z);
     group.add(particle);
 
@@ -1006,10 +1164,12 @@ function createFirework() {
     particles
   });
 
-  console.log('Firework created!');
+  console.log("Firework created!");
 }
 
 let fireworkTimer = 0;
+
+
 
 // ============================================
 // 16. STONE LANTERNS
@@ -1072,14 +1232,29 @@ function createFlowerBed(x, z) {
   addBox(group, 2, 0.3, 1.3, material.darkWood, 0, 0.15, 0);
   addBox(group, 1.85, 0.1, 1.15, material.grass, 0, 0.35, 0);
 
-  const flowers = [material.pink, material.yellow, material.white];
+  const flowers = [
+    material.pink,
+    material.yellow,
+    material.white
+  ];
 
   for (let i = 0; i < 12; i++) {
     const px = -0.75 + Math.random() * 1.5;
     const pz = -0.45 + Math.random() * 0.9;
 
-    addCylinder(group, 0.025, 0.03, 0.4, material.green, px, 0.55, pz, 6);
-    addSphere(group, 0.13, flowers[i % flowers.length], px, 0.78, pz);
+    addCylinder(
+      group, 0.025, 0.03, 0.4,
+      material.green, px, 0.55, pz, 6
+    );
+
+    addSphere(
+      group,
+      0.13,
+      flowers[i % flowers.length],
+      px,
+      0.78,
+      pz
+    );
   }
 
   group.position.set(x, 0, z);
@@ -1097,12 +1272,17 @@ for (const side of [-1, 1]) {
 // 18. SHOP DETAILS
 // ============================================
 
+// Hanging decorative signs
 function createHangingSign(x, z, side, text) {
   const group = new THREE.Group();
 
   addBox(group, 0.12, 1.1, 0.12, material.darkWood, 0, 0.5, 0);
 
-  const board = addBox(group, 0.25, 0.9, 1.2, material.darkWood, 0, -0.2, 0);
+  const board = addBox(
+    group, 0.25, 0.9, 1.2,
+    material.darkWood, 0, -0.2, 0
+  );
+
   board.rotation.y = Math.PI / 2;
 
   const sign = new THREE.Mesh(
@@ -1125,8 +1305,16 @@ shopData.forEach((data, index) => {
   const side = index < 6 ? -1 : 1;
   const z = shopZPositions[index % 6];
 
-  createHangingSign(side * 6.1, z - 2.7, side, data.name);
+  createHangingSign(
+    side * 6.1,
+    z - 2.7,
+    side,
+    data.name
+  );
 });
+
+
+
 
 // ============================================
 // 19. FOOD DETAILS + FOOD JOURNAL MENU
@@ -1142,6 +1330,7 @@ const popupPlaces = document.querySelector('#foodPlaces');
 const popupClose = document.querySelector('#foodClose');
 const foodMenuList = document.querySelector('#foodMenuList');
 
+// Food descriptions for all 12 shops
 const foodDetails = {
   'Japanese Noodles': {
     what: 'Ramen is a popular Japanese noodle soup served in a rich broth with noodles and different toppings.',
@@ -1149,10 +1338,376 @@ const foodDetails = {
     famous: 'Ramen is loved for its rich broth, comforting taste and many regional varieties.',
     places: 'Fukuoka is famous for Hakata Tonkotsu Ramen, Sapporo for Miso Ramen and Tokyo for Shoyu Ramen.'
   },
+
   'Japanese Sushi': {
     what: 'Sushi is a traditional Japanese dish made with seasoned vinegared rice, usually paired with seafood or other toppings.',
     ingredients: 'Japanese short-grain rice, fresh fish or seafood, nori seaweed, vegetables and sometimes egg. Soy sauce and wasabi are common accompaniments.',
     famous: 'Sushi is famous for its freshness, careful preparation and beautiful presentation.',
-    places: 'Tokyo, especially the Toyosu area, is famous for fresh sushi.'
+    places: 'Tokyo, especially the Toyosu area, is famous for sushi. You can also find excellent sushi in Osaka and Hokkaido.'
+  },
+
+  'Japanese Street Food': {
+    what: 'Takoyaki are small, round savoury batter balls traditionally filled with pieces of octopus.',
+    ingredients: 'Wheat-flour batter, octopus, green onion, pickled ginger and tempura scraps. They are topped with takoyaki sauce, mayonnaise, seaweed and bonito flakes.',
+    famous: 'They are crispy outside, soft inside and one of Japan’s most popular street foods.',
+    places: 'Osaka is the best-known home of Takoyaki. Dotonbori is especially famous for its Takoyaki stalls.'
+  },
+
+  'Japanese Sweets': {
+    what: 'Dango are soft and chewy Japanese rice dumplings commonly served on bamboo skewers.',
+    ingredients: 'Rice flour, water and sometimes sugar. They may be served with sweet soy glaze, red bean paste or soybean powder.',
+    famous: 'Their chewy texture and colourful seasonal varieties make them a popular Japanese sweet.',
+    places: 'Dango can be found throughout Japan. Kyoto is particularly known for traditional Japanese sweets.'
+  },
+
+  'Japanese Tea': {
+    what: 'Matcha is finely powdered green tea traditionally whisked with water and also used in drinks and desserts.',
+    ingredients: 'Shade-grown green tea leaves ground into a fine powder. Matcha latte also contains milk and sometimes sweetener.',
+    famous: 'Matcha is famous for its vivid green colour, earthy flavour and important role in Japanese tea culture.',
+    places: 'Uji in Kyoto Prefecture is particularly famous for Matcha. Shizuoka is another well-known tea-producing region.'
+  },
+
+  'Japanese Meals': {
+    what: 'Bento is a packed Japanese meal arranged in a box with several portions for a convenient and balanced meal.',
+    ingredients: 'Rice, fish or meat, egg, vegetables, pickles and different side dishes. Ingredients vary by region and season.',
+    famous: 'Bento is appreciated for its neat presentation, variety and convenience for work, school and travel.',
+    places: 'Bento is sold throughout Japan at railway stations, convenience stores and department stores. Ekiben are especially popular at train stations.'
+  },
+
+  'Japanese Rice Balls': {
+    what: 'Onigiri are hand-shaped portions of Japanese rice, often formed into triangles and filled with savoury ingredients.',
+    ingredients: 'Japanese short-grain rice, salt and fillings such as salmon, tuna, pickled plum or seasoned kelp. They are often wrapped in nori seaweed.',
+    famous: 'Onigiri is one of Japan’s most popular everyday snacks because it is simple, portable and delicious.',
+    places: 'You can find Onigiri everywhere in Japan, especially in convenience stores, supermarkets and dedicated Onigiri shops.'
+  },
+
+  'Traditional Sweets': {
+    what: 'Wagashi is the name for traditional Japanese confectionery, often served alongside green tea and shaped to reflect the seasons.',
+    ingredients: 'Common ingredients include sweet azuki bean paste, rice flour, mochi, sugar, agar and seasonal ingredients such as chestnut or cherry blossom.',
+    famous: 'Wagashi is admired for its delicate flavours, craftsmanship and beautiful seasonal designs.',
+    places: 'Kyoto is especially famous for traditional Wagashi. You can also find it in tea houses and specialist sweet shops throughout Japan.'
+  },
+
+  'Japanese Fried Food': {
+    what: 'Tempura is seafood or vegetables coated in a light batter and quickly deep-fried until crisp.',
+    ingredients: 'Seafood or vegetables, wheat flour, egg and cold water for the batter. It is usually served with dipping sauce or salt.',
+    famous: 'Its delicate and crispy coating allows the natural flavour of each ingredient to stand out.',
+    places: 'Tokyo has a long Tempura tradition. Excellent Tempura is also found in Kyoto, Osaka and restaurants across Japan.'
+  },
+
+  'Japanese Rice Cakes': {
+    what: 'Mochi is a soft and stretchy Japanese rice cake made from pounded glutinous rice or glutinous rice flour.',
+    ingredients: 'Glutinous rice or mochiko flour. Sweet varieties may contain red bean paste, strawberry, chocolate or matcha.',
+    famous: 'Mochi is famous for its unique chewy texture and many sweet and savoury varieties.',
+    places: 'Mochi is enjoyed throughout Japan. Nara is known for its traditional mochi-making culture.'
+  },
+
+  'Japanese Grill': {
+    what: 'Yakitori is Japanese grilled chicken served on skewers, often cooked over charcoal.',
+    ingredients: 'Chicken pieces, spring onion and sometimes vegetables. It is seasoned with salt or a sweet sauce made from soy sauce, mirin and sugar.',
+    famous: 'Its smoky charcoal flavour and variety of chicken cuts make Yakitori a popular Japanese food.',
+    places: 'Yakitori is popular throughout Japan, especially in Tokyo’s Omoide Yokocho and traditional Izakaya districts.'
+  },
+
+  'Japanese Street Dessert': {
+    what: 'Taiyaki is a fish-shaped Japanese cake traditionally filled with sweet red bean paste.',
+    ingredients: 'Flour, egg, sugar and milk batter, filled with azuki bean paste or modern fillings such as custard and chocolate.',
+    famous: 'Its fish shape, crispy outside and warm sweet filling make it a popular Japanese street dessert.',
+    places: 'Taiyaki is sold at street stalls and specialist shops throughout Japan. Tokyo is particularly well known for Taiyaki shops.'
   }
 };
+
+// Get the correct description for each food
+function getFoodDetails(data) {
+  const details = foodDetails[data.category] || {
+    what: data.description || 'A popular Japanese food.',
+    ingredients: 'Ingredients vary depending on the recipe.',
+    famous: 'It is enjoyed as part of Japanese food culture.',
+    places: 'You can find it in restaurants and food shops throughout Japan.'
+  };
+
+  return {
+    ...data,
+    description: details.what,
+    ingredients: details.ingredients,
+    famous: details.famous,
+    places: details.places
+  };
+}
+
+// Open food details popup
+function openFoodPopup(data) {
+  if (!popup) return;
+
+  const details = getFoodDetails(data);
+
+  if (popupCategory) {
+    popupCategory.textContent = details.category;
+  }
+
+  if (popupName) {
+    popupName.textContent = details.itemName;
+  }
+
+  if (popupDescription) {
+    popupDescription.textContent = details.description;
+  }
+
+  if (popupIngredients) {
+    popupIngredients.textContent = details.ingredients;
+  }
+
+  if (popupFamous) {
+    popupFamous.textContent = details.famous;
+  }
+
+  if (popupPlaces) {
+    popupPlaces.textContent = details.places;
+  }
+
+  popup.classList.add('show');
+  popup.setAttribute('aria-hidden', 'false');
+}
+
+// Close popup
+function closeFoodPopup() {
+  if (!popup) return;
+
+  popup.classList.remove('show');
+  popup.setAttribute('aria-hidden', 'true');
+}
+
+// Close using X
+if (popupClose) {
+  popupClose.addEventListener('click', closeFoodPopup);
+}
+
+// Close by clicking outside the popup card
+if (popup) {
+  popup.addEventListener('click', (event) => {
+    if (event.target === popup) {
+      closeFoodPopup();
+    }
+  });
+}
+
+// Build the right-side Food Journal
+if (foodMenuList) {
+  foodMenuList.innerHTML = '';
+
+  shopData.forEach((shop, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'food-menu-item';
+
+    const number = document.createElement('span');
+    number.className = 'food-menu-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+
+    const copy = document.createElement('span');
+    copy.className = 'food-menu-copy';
+
+    const name = document.createElement('span');
+    name.className = 'food-menu-name';
+    name.textContent = shop.name;
+
+    const category = document.createElement('span');
+    category.className = 'food-menu-category';
+    category.textContent = shop.category;
+
+    const arrow = document.createElement('span');
+    arrow.className = 'food-menu-arrow';
+    arrow.textContent = '↗';
+
+    copy.append(name, category);
+    button.append(number, copy, arrow);
+
+    button.addEventListener('click', () => {
+      const itemName = shop.items[0] || shop.name;
+
+      openFoodPopup({
+        itemName,
+        shopName: shop.name,
+        category: shop.category,
+        description: shop.description
+      });
+    });
+
+    foodMenuList.appendChild(button);
+  });
+}
+
+
+// ============================================
+// 20. CLICK FOOD
+// ============================================
+
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+renderer.domElement.addEventListener('click', (event) => {
+  const rect = renderer.domElement.getBoundingClientRect();
+
+  mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+  raycaster.setFromCamera(mouse, camera);
+
+  const hits = raycaster.intersectObjects(clickableFoods, true);
+
+  if (hits.length > 0) {
+    let selected = hits[0].object;
+
+    while (selected && selected.userData.itemName === undefined) {
+      selected = selected.parent;
+    }
+
+    if (selected && selected.userData.itemName) {
+      openFoodPopup(selected.userData);
+    }
+  }
+});
+
+// ============================================
+// 21. CAMERA AND RESIZE
+// ============================================
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ============================================
+// ============================================
+// ============================================
+// NIGHT ANIMATION
+// ============================================
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const delta = Math.min(clock.getDelta(), 0.04);
+  const elapsed = clock.elapsedTime;
+
+  fallingPetals.forEach((petal) => {
+    const p = petal.mesh;
+
+    // Falling movement
+    p.position.y -= petal.speed * delta;
+
+    // Wind movement
+    p.position.x +=
+      Math.sin(elapsed * 1.8 + petal.phase) *
+      petal.drift * delta * 2;
+
+    p.position.z +=
+      Math.cos(elapsed * 1.3 + petal.phase) *
+      0.7 * delta;
+
+    // Rotation
+    p.rotation.x += petal.rotationSpeed * delta;
+    p.rotation.y += petal.rotationSpeed * delta * 1.5;
+    p.rotation.z += petal.rotationSpeed * delta * 2;
+
+    // Reset after reaching ground
+    if (p.position.y < 0.2) {
+      p.position.y = 12 + Math.random() * 8;
+      p.position.x = (Math.random() - 0.5) * 32;
+      p.position.z = -35 + Math.random() * 55;
+    }
+  });
+
+
+// ============================================
+// FIREWORKS ANIMATION
+// ============================================
+
+fireworkTimer += delta;
+
+if (fireworkTimer > 1) {
+  createFirework();
+  fireworkTimer = 0;
+}
+
+for (let i = fireworks.length - 1; i >= 0; i--) {
+  const firework = fireworks[i];
+
+  firework.particles.forEach((particle) => {
+    const p = particle.mesh;
+
+    p.position.x += particle.vx * delta;
+    p.position.y += particle.vy * delta;
+    p.position.z += particle.vz * delta;
+
+    particle.vy -= 2.5 * delta;
+    particle.life -= delta * 0.65;
+
+    p.material.opacity = Math.max(0, particle.life);
+    p.scale.setScalar(Math.max(0.05, particle.life));
+  });
+
+  if (firework.particles.every(p => p.life <= 0)) {
+    scene.remove(firework.group);
+
+    firework.group.traverse((obj) => {
+      if (obj.geometry) obj.geometry.dispose();
+      if (obj.material) obj.material.dispose();
+    });
+
+    fireworks.splice(i, 1);
+  }
+}
+
+
+// Twinkling stars
+stars.forEach(star => {
+  const glow =
+    0.25 +
+    Math.abs(
+      Math.sin(clock.elapsedTime * star.speed + star.phase)
+    ) * 0.75;
+
+  star.mesh.material.opacity = glow;
+  star.mesh.scale.setScalar(0.7 + glow * 0.6);
+});
+
+// Shooting stars
+shootingStarTimer += delta;
+
+if (shootingStarTimer > 5) {
+  createShootingStar();
+  shootingStarTimer = 0;
+}
+
+for (let i = shootingStars.length - 1; i >= 0; i--) {
+  const star = shootingStars[i];
+
+  star.group.position.x += star.speed * delta;
+  star.group.position.y -= star.speed * 0.35 * delta;
+  star.life -= delta * 0.7;
+
+  star.group.children.forEach(child => {
+    child.material.opacity = Math.max(0, star.life);
+  });
+
+  if (star.life <= 0) {
+    scene.remove(star.group);
+
+    star.group.traverse(obj => {
+      if (obj.geometry) obj.geometry.dispose();
+    });
+
+    star.group.children[0].material.dispose();
+    shootingStars.splice(i, 1);
+  }
+}
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+animate();
