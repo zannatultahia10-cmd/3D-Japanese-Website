@@ -3,7 +3,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { applyResponsiveCamera } from './responsiveScene.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 // ============================================
 // 1. SCENE SETUP
@@ -1711,3 +1710,4 @@ for (let i = shootingStars.length - 1; i >= 0; i--) {
 }
 
 animate();
+
