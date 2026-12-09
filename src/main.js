@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+
 import { gsap } from 'gsap';
 import './style.css';
 import { applyResponsiveCamera } from './responsiveScene.js';
@@ -523,6 +525,7 @@ world.add(sakuraPetals);
 // ======================================
 
 const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
 
 function loadModel(path, callback) {
   loader.load(
@@ -815,7 +818,7 @@ function createAerodynamicNose(length = 2.6) {
   const stripeGeo = new THREE.CylinderGeometry(0.16, 0.67, length * 0.88, 24, 1, true);
   stripeGeo.rotateZ(-Math.PI / 2);
   const noseStripe = new THREE.Mesh(stripeGeo, trainPinkMaterial);
-  noseStripe.scale.set(1, 0.18, 1.03);
+  stripeGeo.scale(1, 0.18, 1.03);
   noseStripe.position.set(length * 0.42, 0.49, 0);
   noseGroup.add(noseStripe);
 
